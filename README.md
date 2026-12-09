@@ -45,9 +45,13 @@ The dashboard publishes its data so other tools, including the unfoldingWord pla
 - `data/stats.json`: the counts behind the dashboard.
 - `data/suggestions.json`: the idea inbox's suggestions from the last four weeks, with their votes.
 
-## Logging from Claude Code
+## Logging with Claude
 
-This repository ships a `log-research` skill in [`.claude/skills/log-research`](.claude/skills/log-research/SKILL.md). Open Claude Code in a clone of this repository, or copy the skill folder to `~/.claude/skills/`, and say "log this finding". Claude drafts the entry, shows it to you and files it once you approve.
+The `add-research` skill adds entries and proposed ideas for you. It checks for similar ones, drafts the issue, shows it to you, and files it once you approve. Say "log this finding" or "propose an idea".
+
+- **The instructions** are in [`skills/add-research/SKILL.md`](skills/add-research/SKILL.md). Change them by pull request; the tests check them against the issue forms.
+- **The org-wide skill** is [`org-skill/add-research`](org-skill/add-research/SKILL.md), a short loader that reads those instructions from `main` each time it runs. Upload it once, after `skills/add-research/SKILL.md` is on `main`: until then the loader finds nothing and falls back to the blank forms. Changes merged here then reach everyone without a new upload. Upload it again only if its own name or description changes.
+- **Without a signed-in `gh`** (in claude.ai chat, for example), the skill gives you a link that opens the form already filled in.
 
 ## Contributing
 

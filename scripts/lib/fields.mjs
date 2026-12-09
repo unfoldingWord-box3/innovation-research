@@ -1,5 +1,5 @@
 // The one list of form headings. The issue forms in .github/ISSUE_TEMPLATE,
-// the log-research skill and the parser all use these exact labels.
+// the add-research skill and the parser all use these exact labels.
 // scripts/test/fields.test.mjs fails if a form label drifts from this list.
 
 export const ENTRY_FIELDS = {
