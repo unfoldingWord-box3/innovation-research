@@ -1,6 +1,6 @@
 ---
 name: add-research
-description: Add a research entry (a finding from something someone tried) or a proposed idea (something worth researching) to unfoldingWord's innovation research log, unfoldingWord-box3/innovation-research. Use when the user says "log this finding", "add this to the research log", "record what this experiment showed", "propose an idea", "add this as a research idea", or "we should research X".
+description: Add a research entry (a finding from something someone tried) or a proposed idea (something worth researching) to unfoldingWord's innovation research log, unfoldingWord-box3/innovation-research. Use when the user says "log this finding", "add this to the research log", "record what this experiment showed in innovation research", "propose an idea for innovation research", or "add this as a research idea".
 ---
 
 # Add to the innovation research log
