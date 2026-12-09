@@ -47,7 +47,7 @@ The dashboard publishes its data so other tools, including the unfoldingWord pla
 
 ## Logging with Claude
 
-The `add-research` skill adds entries and proposed ideas for you. It checks for similar ones, drafts the issue, shows it to you, and files it once you approve. Say "log this finding" or "propose an idea".
+The `add-research` skill adds entries and proposed ideas for you. It checks for similar ones, drafts the issue, shows it to you, and files it once you approve. Name the log when you ask, for example "log this finding in the research log" or "propose an idea for innovation research". Without the log's name, Claude asks before starting.
 
 - **The instructions** are in [`skills/add-research/SKILL.md`](skills/add-research/SKILL.md). Change them by pull request; the tests check them against the issue forms.
 - **The org-wide skill** is [`org-skill/add-research`](org-skill/add-research/SKILL.md), a short loader that reads those instructions from `main` each time it runs. Upload it once, after `skills/add-research/SKILL.md` is on `main`: until then the loader finds nothing and falls back to the blank forms. Changes merged here then reach everyone without a new upload. Upload it again only if its own name or description changes.

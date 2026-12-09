@@ -1,11 +1,15 @@
 ---
 name: add-research
-description: Add a research entry (a finding from something someone tried) or a proposed idea (something worth researching) to unfoldingWord's innovation research log, unfoldingWord-box3/innovation-research. Use when the user says "log this finding", "add this to the research log", "record what this experiment showed", "propose an idea", "add this as a research idea", or "we should research X".
+description: Add an entry (a finding from something someone tried) or a proposed idea to unfoldingWord's innovation research log, the GitHub repository unfoldingWord-box3/innovation-research. Use only when the user names that log or repository, for example "add this to the innovation research log", "log this finding in the research log", "record what this experiment showed in innovation research", or "propose an idea for innovation research". Do not use for general research questions, for logging in code or apps, or for notes and journals. If someone only says "log this" or "we should research X" without naming the log, do not start; at most, ask whether they want it in the innovation research log.
 ---
 
 # Add to the innovation research log
 
 This skill files one GitHub issue in `unfoldingWord-box3/innovation-research`: either an entry or a proposed idea. The repository is public, so nothing is filed until the user has seen the exact text and said yes.
+
+## 0. Make sure the user means the research log
+
+Go on only if the user named the innovation research log or its repository, in this message or earlier in the conversation, or invoked this skill by name (for example `/add-research`). If they did not, ask one question and wait: "Do you want me to add this to unfoldingWord's innovation research log? It is a public GitHub repository." Do not check for duplicates or draft anything until they say yes.
 
 ## 1. Decide which kind
 

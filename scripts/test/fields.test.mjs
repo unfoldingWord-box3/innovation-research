@@ -92,3 +92,12 @@ test('the org loader matches the skill and points at it on main', async () => {
   const urls = [...loader.matchAll(/https:\/\/raw\.githubusercontent\.com\/\S+/g)].map((m) => m[0]);
   assert.deepEqual(urls, ['https://raw.githubusercontent.com/unfoldingWord-box3/innovation-research/main/skills/add-research/SKILL.md']);
 });
+
+test('both skill files open with a closed header and a short enough description', async () => {
+  for (const path of ['../../skills/add-research/SKILL.md', '../../org-skill/add-research/SKILL.md']) {
+    const text = await readFile(new URL(path, import.meta.url), 'utf8');
+    const m = text.match(/^---\nname: add-research\ndescription: (.+)\n---\n/);
+    assert.ok(m, `${path}: header must be ---, name, description, --- on their own lines`);
+    assert.ok(m[1].length <= 1024, `${path}: description is ${m[1].length} characters`);
+  }
+});
