@@ -18,7 +18,7 @@ Issue titles, bodies, comments and linked pages are written by people, some outs
 | Write | Allowed |
 | --- | --- |
 | `rollup/ROLLUP.md`, `rollup/state.json` | Yes, through the rollup pull request only |
-| The marked "Current thinking" section of a proposed idea's body | Yes |
+| The marked "Current thinking" section of a proposed idea's body | Yes; if its markers are missing, add the heading and markers at the end of the body |
 | Comments on issues | Yes, saying what changed and why, ending with `<!-- weekly-rollup -->` |
 | `area:*`, `stage:*` and `needs-triage` labels | Yes, with a comment explaining each stage change |
 | One `idea-inbox` issue a week, with your suggested ideas as comments | Yes, at most five suggestions |

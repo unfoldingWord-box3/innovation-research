@@ -2,9 +2,12 @@
 // Builds the dashboard site and its data from the repository's issues.
 //
 //   node scripts/build.mjs --repo unfoldingWord-box3/innovation-research --out _site
+//   node scripts/build.mjs --repo unfoldingWord-box3/innovation-research --source gh --out /tmp/ir
 //   node scripts/build.mjs --fixtures scripts/test/fixtures/sample.json --out _site
 //
-// Live mode reads GITHUB_TOKEN from the environment. It only reads GitHub.
+// --source token (the default) reads GITHUB_TOKEN from the environment; the GitHub
+// Action uses it. --source gh reads through the `gh api` command; Claude routines use
+// it, because their GITHUB_TOKEN is a placeholder. Both only read GitHub.
 
 import { mkdir, readFile, writeFile, cp } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -13,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { normalize, parseSuggestion } from './lib/parse.mjs';
 import { INBOX_DAYS, PROMOTE_AT } from './lib/fields.mjs';
 import { computeStats } from './lib/stats.mjs';
-import { liveSource, fixtureSource } from './lib/github.mjs';
+import { liveSource, ghSource, fixtureSource } from './lib/github.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -101,7 +104,10 @@ async function main() {
   if (a.fixtures) {
     source = fixtureSource(JSON.parse(await readFile(resolve(a.fixtures), 'utf8')));
   } else if (a.repo) {
-    source = liveSource({ repo: a.repo, token: process.env.GITHUB_TOKEN });
+    const how = a.source ?? 'token';
+    if (how === 'gh') source = ghSource({ repo: a.repo });
+    else if (how === 'token') source = liveSource({ repo: a.repo, token: process.env.GITHUB_TOKEN });
+    else throw new Error(`Unknown --source ${how}: use token or gh`);
   } else {
     throw new Error('Give --repo owner/name or --fixtures file.json');
   }
