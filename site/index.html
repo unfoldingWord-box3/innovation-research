@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innovation research · unfoldingWord</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-repo="unfoldingWord-box3/innovation-research">
+<header class="top">
+  <div class="wrap">
+    <p class="org">unfoldingWord</p>
+    <h1>Innovation research</h1>
+    <p class="meta" id="meta">Loading…</p>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="Sections">
+    <a role="tab" id="tab-overview" href="#overview" aria-controls="panel-overview">Overview</a>
+    <a role="tab" id="tab-log" href="#log" aria-controls="panel-log">Log</a>
+    <a role="tab" id="tab-proposals" href="#proposals" aria-controls="panel-proposals">Proposals</a>
+    <a role="tab" id="tab-rollup" href="#rollup" aria-controls="panel-rollup">Rollup</a>
+    <a role="tab" id="tab-stages" href="#stages" aria-controls="panel-stages">Stages</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+    <div class="cards" id="cards"></div>
+    <div class="charts">
+      <figure class="panel"><figcaption>Entries logged per week</figcaption><div class="chart"><canvas id="chart-timeline" aria-label="Entries logged per week" role="img"></canvas></div></figure>
+      <figure class="panel"><figcaption>Entries by evidence level</figcaption><div class="chart"><canvas id="chart-evidence" aria-label="Entries by evidence level" role="img"></canvas></div></figure>
+    </div>
+    <div class="actions">
+      <a class="button primary" id="new-entry" href="#">Log a finding</a>
+      <a class="button" id="new-idea" href="#">Propose an idea</a>
+    </div>
+  </section>
+
+  <section id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+    <div class="filters">
+      <label>Search <input type="search" id="f-text" placeholder="questions, alignment, model…"></label>
+      <label>Area <select id="f-area"><option value="">All</option></select></label>
+      <label>Stage <select id="f-stage"><option value="">All</option></select></label>
+      <label>Evidence <select id="f-evidence"><option value="">All</option></select></label>
+    </div>
+    <p class="count" id="log-count"></p>
+    <ol class="list" id="log-list"></ol>
+  </section>
+
+  <section id="panel-proposals" role="tabpanel" aria-labelledby="tab-proposals" hidden>
+    <h2 class="section">Proposed ideas</h2>
+    <p class="note" id="vote-note"></p>
+    <ol class="list" id="proposal-list"></ol>
+    <h2 class="section">Inbox suggestions</h2>
+    <p class="note" id="inbox-note"></p>
+    <ol class="list" id="inbox-list"></ol>
+  </section>
+
+  <section id="panel-rollup" role="tabpanel" aria-labelledby="tab-rollup" hidden>
+    <article class="prose panel" id="rollup-body"></article>
+  </section>
+
+  <section id="panel-stages" role="tabpanel" aria-labelledby="tab-stages" hidden>
+    <div class="board" id="board"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Every number here is counted from the repository's issues by <code>scripts/build.mjs</code>. Claude writes only the rollup. Data: <a href="data/entries.jsonl">entries.jsonl</a> · <a href="data/stats.json">stats.json</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.6/marked.min.js" integrity="sha384-b5hg04N6F0rvyz1a/GVoPPY0JcqGTARCmEuFCqwQKX3zq7LsxhV+n+6Ykh2pQOCH" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.3/dist/purify.min.js" integrity="sha384-osZDKVu4ipZP703HmPOhWdyBajcFyjX2Psjk//TG1Rc0AdwEtuToaylrmcK3LdAl" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>

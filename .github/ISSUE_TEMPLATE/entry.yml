@@ -1,0 +1,93 @@
+name: Research entry
+description: Log something you tried and what happened.
+title: "[Entry] "
+labels: ["entry", "stage:experimenting"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One entry is one finding. Small and early is fine: say how sure you are with the evidence level.
+        This repository is public. Leave out partner names, locations of field teams and anything else that could put people at risk.
+  - type: textarea
+    id: claim
+    attributes:
+      label: What did you find?
+      description: One or two sentences. The claim someone else could test.
+      placeholder: Writing translation questions before translating raised the quality of the AI draft more than defining key terms first.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - ai-translation
+        - translation-helps
+        - checking
+        - alignment
+        - oral-audio
+        - tooling
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: How did you test it?
+      description: Setup, model and version, passages or books, prompts, how you scored the result. Enough for someone to rerun it.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: The numbers or observations. Include what did not work.
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Evidence level
+      description: "observed: you saw it once. confirmed: rerun or checked by someone else. inferred: reasoned from other results. assumed: a working assumption, not yet tested."
+      options:
+        - observed
+        - confirmed
+        - inferred
+        - assumed
+    validations:
+      required: true
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Confidence
+      options:
+        - low
+        - medium
+        - high
+    validations:
+      required: true
+  - type: input
+    id: date_run
+    attributes:
+      label: Date run
+      description: When the experiment ran, as YYYY-MM-DD. The issue's own timestamp records when it was logged.
+      placeholder: "2026-12-09"
+    validations:
+      required: true
+  - type: input
+    id: related
+    attributes:
+      label: Related entries or ideas
+      description: Issue numbers this builds on, supports or supersedes, such as "supersedes #4, supports #7".
+  - type: textarea
+    id: links
+    attributes:
+      label: Data and notes
+      description: Links to data, notebooks, prompts or transcripts.
+  - type: checkboxes
+    id: sensitive
+    attributes:
+      label: Sensitive
+      options:
+        - label: This entry names no partner, person or place that could put anyone at risk.
+          required: true

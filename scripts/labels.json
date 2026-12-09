@@ -1,0 +1,97 @@
+[
+  {
+    "name": "entry",
+    "color": "31ADE3",
+    "description": "A research finding"
+  },
+  {
+    "name": "proposed-idea",
+    "color": "E59D33",
+    "description": "Something worth researching; vote with 👍"
+  },
+  {
+    "name": "needs-triage",
+    "color": "D4D4D4",
+    "description": "From outside the collaborators; not yet reviewed"
+  },
+  {
+    "name": "idea-inbox",
+    "color": "F3E2C4",
+    "description": "The weekly inbox of AI-suggested ideas; 👍 a comment to promote it"
+  },
+  {
+    "name": "priority:now",
+    "color": "B60205",
+    "description": "A person's override: research this before votes decide"
+  },
+  {
+    "name": "stage:idea",
+    "color": "C5E8EA",
+    "description": "Suggested, not yet shaped"
+  },
+  {
+    "name": "stage:needs-definition",
+    "color": "A9DCDF",
+    "description": "Wanted, but the question or method is unclear"
+  },
+  {
+    "name": "stage:experimenting",
+    "color": "70C9CC",
+    "description": "Being tried"
+  },
+  {
+    "name": "stage:needs-research",
+    "color": "4FB3B8",
+    "description": "Early results in; more testing or reading needed"
+  },
+  {
+    "name": "stage:verified",
+    "color": "014263",
+    "description": "Rerun or checked independently"
+  },
+  {
+    "name": "stage:adopted",
+    "color": "0E8A16",
+    "description": "Now part of how we work; set by a person"
+  },
+  {
+    "name": "stage:parked",
+    "color": "8A8A8A",
+    "description": "Set aside, with the reason in a comment"
+  },
+  {
+    "name": "area:ai-translation",
+    "color": "E8F2F7",
+    "description": "AI-assisted drafting and translation"
+  },
+  {
+    "name": "area:translation-helps",
+    "color": "E8F2F7",
+    "description": "Notes, questions, words and academy"
+  },
+  {
+    "name": "area:checking",
+    "color": "E8F2F7",
+    "description": "Checking and quality"
+  },
+  {
+    "name": "area:alignment",
+    "color": "E8F2F7",
+    "description": "Word alignment"
+  },
+  {
+    "name": "area:oral-audio",
+    "color": "E8F2F7",
+    "description": "Oral and audio translation"
+  },
+  {
+    "name": "area:tooling",
+    "color": "E8F2F7",
+    "description": "Developer and agent tooling"
+  },
+  {
+    "name": "area:other",
+    "color": "E8F2F7",
+    "description": "Anything else"
+  }
+]

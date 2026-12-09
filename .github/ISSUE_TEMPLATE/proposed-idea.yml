@@ -1,0 +1,47 @@
+name: Proposed idea
+description: Suggest something worth researching. Others vote with 👍.
+title: "[Idea] "
+labels: ["proposed-idea", "stage:idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are ranked by 👍 reactions from people with access to this repository. The weekly rollup refines each idea as new entries come in and researches the two with the most votes.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should be tried or looked into?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - ai-translation
+        - translation-helps
+        - checking
+        - alignment
+        - oral-audio
+        - tooling
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it might matter
+      description: Who it would help and how.
+    validations:
+      required: true
+  - type: textarea
+    id: signal
+    attributes:
+      label: What would show it is worth pursuing
+      description: The result that would move this idea forward, or stop it.
+  - type: input
+    id: related
+    attributes:
+      label: Related entries or ideas
+      description: Issue numbers, such as "#3, #8".

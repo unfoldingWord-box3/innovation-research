@@ -1,0 +1,58 @@
+# unfoldingWord innovation research
+
+A shared, timestamped log of what we try and what we learn, so that a finding from one person's side experiment becomes something the whole team can build on.
+
+**Dashboard:** https://unfoldingword-box3.github.io/innovation-research/
+
+## How it works
+
+- **Entries.** Each finding is one GitHub issue, filed with the [research entry form](../../issues/new?template=entry.yml). The issue's creation time is the timestamp. Follow-up results go in as comments.
+- **Proposed ideas.** Anything worth researching is an issue filed with the [proposed idea form](../../issues/new?template=proposed-idea.yml). Vote for the ideas you care about with a 👍 reaction.
+- **Weekly rollup.** Once a week a Claude routine reads everything that changed since its last run. It updates [`rollup/ROLLUP.md`](rollup/ROLLUP.md), refines the proposed ideas with the new evidence, researches the two ideas with the most votes (posting what it finds as a comment on each), and moves ideas between stages. It opens a pull request, and a person merges it.
+- **Idea inbox.** Claude's own ideas do not become issues straight away. Each week it posts them as comments on one issue labelled `idea-inbox`, and closes the previous week's, so only one inbox is open at a time. 👍 the suggestions worth pursuing: at two votes, the next rollup turns a suggestion into a proposed idea. To browse without the inbox, use [open issues except the inbox](../../issues?q=is%3Aissue+is%3Aopen+-label%3Aidea-inbox).
+- **Dashboard.** A GitHub Action builds the dashboard from the issues every night, after each merge to `main` and whenever an issue changes. Every number on it is counted by code; Claude writes only the narrative.
+
+## Stages
+
+Every idea and entry carries one stage label:
+
+| Stage | Meaning |
+| --- | --- |
+| `stage:idea` | Suggested, not yet shaped |
+| `stage:needs-definition` | Worth doing, but the question or method is not clear yet |
+| `stage:experimenting` | Being tried |
+| `stage:needs-research` | Early results are in; more testing or reading is needed |
+| `stage:verified` | Rerun or checked independently |
+| `stage:adopted` | Now part of how we work |
+| `stage:parked` | Set aside, with the reason in a comment |
+
+The routine moves items between stages as evidence comes in and comments to say why. Anyone with write access can move one back. `priority:now` is a person's override when something cannot wait for votes.
+
+## Evidence levels
+
+Every entry says how sure it is, using the same words as the unfoldingWord platform's learnings:
+
+- **observed**: seen once.
+- **confirmed**: rerun or checked by someone else.
+- **inferred**: reasoned from other results.
+- **assumed**: a working assumption, not yet tested.
+
+## Data
+
+The dashboard publishes its data so other tools, including the unfoldingWord platform, can read it:
+
+- `data/entries.jsonl`: one line per entry and idea.
+- `data/stats.json`: the counts behind the dashboard.
+- `data/suggestions.json`: the idea inbox's suggestions from the last four weeks, with their votes.
+
+## Logging from Claude Code
+
+This repository ships a `log-research` skill in [`.claude/skills/log-research`](.claude/skills/log-research/SKILL.md). Open Claude Code in a clone of this repository, or copy the skill folder to `~/.claude/skills/`, and say "log this finding". Claude drafts the entry, shows it to you and files it once you approve.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Agents read [AGENTS.md](AGENTS.md).
+
+## License
+
+Entries, ideas and rollups are licensed CC BY-SA 4.0; code is MIT. See [LICENSE.md](LICENSE.md).
