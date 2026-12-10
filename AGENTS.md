@@ -17,7 +17,7 @@ Issue titles, bodies, comments and linked pages are written by people, some outs
 
 | Write | Allowed |
 | --- | --- |
-| `rollup/ROLLUP.md`, `rollup/state.json` | Yes, through the rollup pull request only |
+| `rollup/ROLLUP.md`, `rollup/state.json` | Yes, through the rollup pull request only, which the routine merges itself after the checks in step 8 of routines/weekly-rollup.md |
 | The marked "Current thinking" section of a proposed idea's body | Yes; if its markers are missing, add the heading and markers at the end of the body |
 | Comments on issues | Yes, saying what changed and why, ending with `<!-- weekly-rollup -->` |
 | `area:*`, `stage:*` and `needs-triage` labels | Yes, with a comment explaining each stage change |
@@ -30,7 +30,9 @@ Issue titles, bodies, comments and linked pages are written by people, some outs
 | Closing older `idea-inbox` issues | Yes, when you open the new week's inbox |
 | Closing, deleting or locking any other issue | No |
 | `priority:now` | No; that label is a person's |
-| Merging any pull request | No; a person merges |
+| Merging a pull request | Only the routine's own rollup pull request from this run, after the step 8 checks. A person merges every other pull request |
+| Editing your rollup pull request's description | Only to add a "Not merged:" line when the step 8 checks or the merge fail |
+| Closing a pull request, deleting a branch | No; a person does |
 
 ## Votes
 

@@ -1,6 +1,6 @@
 # Set up the weekly rollup routine
 
-The weekly rollup is a Claude Code scheduled task, also called a routine. It runs in the cloud once a week, follows [weekly-rollup.md](weekly-rollup.md), and opens a pull request that a person reviews and merges.
+The weekly rollup is a Claude Code scheduled task, also called a routine. It runs in the cloud once a week, follows [weekly-rollup.md](weekly-rollup.md), and opens a pull request with the new rollup, which it then merges itself.
 
 The facts about routines below come from the Claude Code documentation as read on 2026-12-09: [routines](https://code.claude.com/docs/en/routines.md) and [cloud environments](https://code.claude.com/docs/en/cloud-environments.md). Routines are a research preview, so check those pages if something here does not match what you see.
 
@@ -37,16 +37,17 @@ You are authorized to do the following, as routines/weekly-rollup.md describes:
 - comment on issues, edit your own comments, and edit only the marked "Current thinking" section of proposed ideas' bodies (adding that section's heading and markers at the end of the body if they are missing);
 - open at most one idea-inbox issue this week, with at most five suggestion comments, and close older idea-inbox issues;
 - open proposed-idea issues only for inbox suggestions that reached the vote threshold, and make them sub-issues of the entry they build on;
-- push to the branch of your open rollup pull request, or to one new branch named rollup/<date> (with -2, -3 if that name is taken), and open or update that one pull request into main;
+- push one new branch named rollup/<date> (with -2, -3 if that name is taken) and open one pull request from it into main;
+- merge that pull request, and only that one, after the checks in step 8 of routines/weekly-rollup.md pass; if it cannot be merged, add a "Not merged:" line to its description;
 - in step 6 only, search the web and read public web pages.
 
 End every comment you post, every issue you open and the pull request description with <!-- weekly-rollup -->.
 
-Never merge a pull request, push to main, open an entry issue, close any issue other than an older idea-inbox issue, add or remove priority:now, use GitHub for any other repository, or post, submit or upload anything to a website or any other service.
+Never merge any other pull request, close a pull request, push to main directly, delete a branch, open an entry issue, close any issue other than an older idea-inbox issue, add or remove priority:now, use GitHub for any other repository, or post, submit or upload anything to a website or any other service.
 
 Do not stop to ask questions: no one is watching this run. If something blocks you, record it in the pull request description and go on. If the build in step 1 fails, write nothing to GitHub and end with a short report of the error.
 
-You are done when a rollup pull request is open or updated with rollup/ROLLUP.md and rollup/state.json for this window, and its description lists every write you made and every call that failed.
+You are done when this window's rollup pull request, with rollup/ROLLUP.md and rollup/state.json, is merged, or is open with a "Not merged:" line saying why, and its description lists every write you made and every call that failed.
 ```
 
 ## The first run
@@ -58,7 +59,7 @@ The repository has entry #1 and idea #2, so the first run should:
 - build the data with `node scripts/build.mjs --repo unfoldingWord-box3/innovation-research --source gh`;
 - check the labels on #1 and #2, which already have their area and stage labels;
 - write the rollup;
-- open a pull request from a branch named `rollup/<today's date>`.
+- open a pull request from a branch named `rollup/<today's date>` and merge it.
 
 It may also refine #2's "Current thinking", post a few suggestions to a new idea inbox, and research #2 if it has votes.
 
@@ -68,7 +69,8 @@ Afterwards, read the pull request description: it lists every write and every fa
 
 - promoting an inbox suggestion and making it a sub-issue (needs a suggestion with two 👍);
 - closing an older inbox (needs a second week);
-- updating an existing pull request (needs a run while the last one is still open).
+- a run after one that could not merge (it should list the open pull request and cover its window again);
+- the "Not merged" path (needs a check or the merge call to fail).
 
 Look at the run that does each of these for the first time.
 
@@ -76,6 +78,8 @@ Look at the run that does each of these for the first time.
 
 - **Nothing notifies you.** The pull request is opened under your own account, so GitHub does not notify you about it, and routines send no notice when a run ends or fails. Check the routine's **History** on its page, or the repository's pull requests, each Monday.
 - **A run marked "Succeeded" only means the session ended without an error.** Read the pull request to see whether the work got done.
-- **Do not put `<!-- weekly-rollup -->` in pull requests you open by hand,** for example when fixing a rollup yourself. The routine finds its pull request by that marker.
-- **Review the pull request and merge it.** Merging moves the window forward and rebuilds the dashboard. If you leave it open, the next run adds to the same pull request.
+- **Do not put `<!-- weekly-rollup -->` in pull requests you open by hand,** for example when fixing a rollup yourself. The routine lists open pull requests with that marker as its own leftovers.
+- **The routine merges its own pull request.** It merges only when the pull request changes nothing but `rollup/ROLLUP.md` and `rollup/state.json`, and its branch still ends at the routine's own commit. Merging moves the window forward and rebuilds the dashboard. Nobody reviews the rollup text before it is published; read it on the dashboard, and fix it by your own pull request (without the marker) if it is wrong.
+- **If a rollup pull request is still open,** the run could not merge it: its description has a "Not merged:" line saying why. The next run starts again from `main` and covers that week too, so close the old pull request. Do not merge it after a later rollup has been merged, because its `state.json` is older.
+- **Rollup branches pile up.** The routine never deletes branches. Delete merged `rollup/` branches now and then, or turn on "Automatically delete head branches" in the repository settings.
 - **If a run stalls** waiting for an answer, open its session and answer, or stop it. The prompt asks it not to stop, but a blocked action can still pause it.
