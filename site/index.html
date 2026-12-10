@@ -2,61 +2,121 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Innovation research · unfoldingWord</title>
+<meta name="description" content="unfoldingWord's innovation research log: what we are trying, what we have learned and what to try next.">
+<meta name="theme-color" content="#014263">
+<link rel="icon" type="image/png" href="assets/mark.png">
+<link rel="apple-touch-icon" href="assets/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-repo="unfoldingWord-box3/innovation-research">
-<header class="top">
-  <div class="wrap">
-    <p class="org">unfoldingWord</p>
-    <h1>Innovation research</h1>
-    <p class="meta" id="meta">Loading…</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <img class="logo" src="assets/logo-reversed.png" alt="unfoldingWord" width="180" height="32">
+      <h1>Innovation research</h1>
+      <p class="lede">What we are trying, what we have learned, and what to try next. Every finding here is open to build on.</p>
+      <div class="hero-actions">
+        <a class="button primary" id="new-entry" href="#">Log a finding</a>
+        <a class="button glass" id="new-idea" href="#">Propose an idea</a>
+      </div>
+      <p class="live"><span class="pulse" aria-hidden="true"></span><span id="meta">Loading…</span></p>
+    </div>
+    <figure class="map" id="map">
+      <div class="map-stage" id="map-stage" role="group" aria-label="Map of entries, ideas and suggestions, and how they build on each other"></div>
+      <div class="map-tip" id="map-tip" hidden></div>
+      <figcaption class="map-key">
+        <span><i class="k entry"></i>Entry</span>
+        <span><i class="k idea"></i>Proposed idea</span>
+        <span><i class="k sugg"></i>Inbox suggestion</span>
+        <span class="k-line"><i class="k link"></i>builds on</span>
+      </figcaption>
+    </figure>
   </div>
-  <nav class="wrap tabs" role="tablist" aria-label="Sections">
+</header>
+
+<nav class="tabbar" aria-label="Sections">
+  <div class="tabs" role="tablist">
+    <span class="indicator" aria-hidden="true"></span>
     <a role="tab" id="tab-overview" href="#overview" aria-controls="panel-overview">Overview</a>
     <a role="tab" id="tab-log" href="#log" aria-controls="panel-log">Log</a>
     <a role="tab" id="tab-proposals" href="#proposals" aria-controls="panel-proposals">Proposals</a>
     <a role="tab" id="tab-rollup" href="#rollup" aria-controls="panel-rollup">Rollup</a>
     <a role="tab" id="tab-stages" href="#stages" aria-controls="panel-stages">Stages</a>
-  </nav>
-</header>
+  </div>
+</nav>
 
-<main class="wrap">
+<main id="main" class="wrap">
   <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
-    <div class="cards" id="cards"></div>
-    <div class="charts">
-      <figure class="panel"><figcaption>Entries logged per week</figcaption><div class="chart"><canvas id="chart-timeline" aria-label="Entries logged per week" role="img"></canvas></div></figure>
-      <figure class="panel"><figcaption>Entries by evidence level</figcaption><div class="chart"><canvas id="chart-evidence" aria-label="Entries by evidence level" role="img"></canvas></div></figure>
+    <div class="tiles" id="tiles"></div>
+
+    <section class="panel pipeline-panel" aria-labelledby="pipe-title">
+      <header class="panel-head">
+        <h2 id="pipe-title">Where the work stands</h2>
+        <p class="finding" id="pipe-finding"></p>
+      </header>
+      <ol class="pipeline" id="pipeline"></ol>
+    </section>
+
+    <div class="pair">
+      <section class="panel" aria-labelledby="time-title">
+        <header class="panel-head">
+          <h2 id="time-title">Entries per week</h2>
+          <p class="finding" id="time-finding"></p>
+        </header>
+        <div class="cols" id="chart-timeline"></div>
+      </section>
+      <section class="panel" aria-labelledby="ev-title">
+        <header class="panel-head">
+          <h2 id="ev-title">Evidence behind the entries</h2>
+          <p class="finding" id="ev-finding"></p>
+        </header>
+        <div class="rows" id="chart-evidence"></div>
+      </section>
     </div>
-    <div class="actions">
-      <a class="button primary" id="new-entry" href="#">Log a finding</a>
-      <a class="button" id="new-idea" href="#">Propose an idea</a>
-    </div>
+
+    <div class="spot" id="spotlights"></div>
   </section>
 
   <section id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
-    <div class="filters">
-      <label>Search <input type="search" id="f-text" placeholder="questions, alignment, model…"></label>
-      <label>Area <select id="f-area"><option value="">All</option></select></label>
-      <label>Stage <select id="f-stage"><option value="">All</option></select></label>
-      <label>Evidence <select id="f-evidence"><option value="">All</option></select></label>
+    <div class="toolbar">
+      <label class="search"><span class="sr">Search entries</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+        <input type="search" id="f-text" placeholder="Search entries" autocomplete="off">
+      </label>
+      <label class="select"><span>Area</span><select id="f-area"><option value="">All</option></select></label>
+      <label class="select"><span>Stage</span><select id="f-stage"><option value="">All</option></select></label>
+      <label class="select"><span>Evidence</span><select id="f-evidence"><option value="">All</option></select></label>
     </div>
-    <p class="count" id="log-count"></p>
+    <p class="count" id="log-count" aria-live="polite"></p>
     <ol class="list" id="log-list"></ol>
   </section>
 
   <section id="panel-proposals" role="tabpanel" aria-labelledby="tab-proposals" hidden>
-    <h2 class="section">Proposed ideas</h2>
-    <p class="note" id="vote-note"></p>
+    <header class="section-head">
+      <h2>Proposed ideas</h2>
+      <p class="note" id="vote-note"></p>
+    </header>
     <ol class="list" id="proposal-list"></ol>
-    <h2 class="section">Inbox suggestions</h2>
-    <p class="note" id="inbox-note"></p>
+    <header class="section-head">
+      <h2>Inbox suggestions</h2>
+      <p class="note" id="inbox-note"></p>
+    </header>
     <ol class="list" id="inbox-list"></ol>
   </section>
 
   <section id="panel-rollup" role="tabpanel" aria-labelledby="tab-rollup" hidden>
-    <article class="prose panel" id="rollup-body"></article>
+    <div class="reader">
+      <nav class="toc" id="toc" aria-label="Rollup sections"></nav>
+      <article class="prose" id="rollup-body"></article>
+    </div>
   </section>
 
   <section id="panel-stages" role="tabpanel" aria-labelledby="tab-stages" hidden>
@@ -64,11 +124,13 @@
   </section>
 </main>
 
-<footer class="wrap foot">
-  <p>Every number here is counted from the repository's issues by <code>scripts/build.mjs</code>. Claude writes only the rollup. Data: <a href="data/entries.jsonl">entries.jsonl</a> · <a href="data/stats.json">stats.json</a></p>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="assets/mark.png" alt="" width="28" height="44">
+    <p>Every number here is counted from the repository's issues by <code>scripts/build.mjs</code>. Claude writes only the rollup. Data: <a href="data/entries.jsonl">entries.jsonl</a> · <a href="data/stats.json">stats.json</a> · <a id="repo-link" href="#">repository</a></p>
+  </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.6/marked.min.js" integrity="sha384-b5hg04N6F0rvyz1a/GVoPPY0JcqGTARCmEuFCqwQKX3zq7LsxhV+n+6Ykh2pQOCH" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.3/dist/purify.min.js" integrity="sha384-osZDKVu4ipZP703HmPOhWdyBajcFyjX2Psjk//TG1Rc0AdwEtuToaylrmcK3LdAl" crossorigin="anonymous"></script>
 <script src="app.js"></script>
