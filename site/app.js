@@ -58,6 +58,35 @@ function countUp(node, value) {
   requestAnimationFrame(tick);
 }
 
+// ---- Theme ----------------------------------------------------------------
+
+// The switch sets data-theme on <html> (a tiny script in <head> restores it
+// before first paint). With no choice saved, the system setting rules, and
+// the switch follows it when it changes.
+function wireTheme() {
+  const button = document.getElementById('theme');
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const current = () => document.documentElement.dataset.theme ?? (system.matches ? 'dark' : 'light');
+  const sync = () => {
+    const mode = current();
+    button.dataset.mode = mode;
+    button.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  button.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    const apply = () => {
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch { /* private mode: this visit only */ }
+      sync();
+    };
+    // A soft cross-fade where the browser supports it.
+    if (document.startViewTransition && !reduced.matches) document.startViewTransition(apply);
+    else apply();
+  });
+  system.addEventListener?.('change', sync);
+  sync();
+}
+
 // ---- Tabs ---------------------------------------------------------------
 
 function moveIndicator() {
@@ -539,13 +568,14 @@ function fillSelect(id, values) {
   for (const v of values) select.append(el('option', { value: v, text: words(v) }));
 }
 
-function entryItem(r) {
+function entryItem(r, tagged) {
   const details = el('dl', {},
     r.method && [el('dt', { text: 'How it was tested' }), md('dd', '', r.method)],
     r.results && [el('dt', { text: 'Results' }), md('dd', '', r.results)],
     r.related && [el('dt', { text: 'Related' }), md('dd', '', r.related)],
     r.links && [el('dt', { text: 'Data and notes' }), md('dd', '', r.links)]);
   return el('li', { class: 'item card glow' },
+    tagged && el('span', { class: 'kind-tag entry', text: 'Entry' }),
     titleLink(r),
     el('p', { class: 'sub', text: `Logged ${day(r.created_at)} by ${r.author ?? 'unknown'}${r.date_run ? `, run ${calendarDay(r.date_run)}` : ''}, ${plural(r.comments, 'comment')}` }),
     chips(r),
@@ -553,26 +583,76 @@ function entryItem(r) {
     details.childElementCount > 0 && el('details', {}, el('summary', { text: 'Method and results' }), details));
 }
 
+// An idea in the log: the proposal itself, with its reasons behind a disclosure.
+function ideaItem(r, tagged) {
+  const details = el('dl', {},
+    r.why && [el('dt', { text: 'Why it might matter' }), md('dd', '', r.why)],
+    r.signal && [el('dt', { text: 'What would show it is worth pursuing' }), md('dd', '', r.signal)],
+    r.related && [el('dt', { text: 'Related' }), md('dd', '', r.related)],
+    r.current_thinking && [el('dt', { text: 'Current thinking, from the weekly rollup' }), md('dd', '', r.current_thinking)]);
+  return el('li', { class: 'item card glow' },
+    tagged && el('span', { class: 'kind-tag idea', text: 'Idea' }),
+    titleLink(r),
+    el('p', { class: 'sub', text: `Proposed ${day(r.created_at)} by ${r.author ?? 'unknown'}${r.state === 'closed' ? ', closed' : ''}, ${plural(r.comments, 'comment')}` }),
+    chips(r),
+    r.idea && md('div', 'text', r.idea),
+    details.childElementCount > 0 && el('details', {}, el('summary', { text: ideaSummary(r) }), details));
+}
+function ideaSummary(r) {
+  const parts = [r.why && 'why', r.signal && 'signal', r.related && 'related', r.current_thinking && 'current thinking'].filter(Boolean);
+  const text = listOf(parts);
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+const LOG_KINDS = {
+  entry: { one: 'entry', many: 'entries', search: 'Search entries', none: 'No entries yet. Log the first finding from the top of the page.' },
+  idea: { one: 'idea', many: 'ideas', search: 'Search ideas', none: 'No ideas yet. Propose one from the top of the page.' },
+  all: { one: 'item', many: 'items', search: 'Search the log', none: 'Nothing logged yet.' },
+};
+
 function renderLog(records) {
-  const entries = records.filter((r) => r.kind === 'entry').sort((a, b) => b.created_at.localeCompare(a.created_at));
-  fillSelect('f-area', [...new Set(entries.map((r) => r.area).filter(Boolean))].sort());
+  const logged = records.filter((r) => r.kind === 'entry' || r.kind === 'idea').sort((a, b) => b.created_at.localeCompare(a.created_at));
   fillSelect('f-stage', STAGES);
   fillSelect('f-evidence', EVIDENCE);
   const ids = ['f-text', 'f-area', 'f-stage', 'f-evidence'];
   const list = document.getElementById('log-list');
   const count = document.getElementById('log-count');
 
+  const evidenceSelect = document.getElementById('f-evidence');
+  const search = document.getElementById('f-text');
+
   function apply() {
+    const kind = document.querySelector('input[name="kind"]:checked')?.value ?? 'entry';
+    const label = LOG_KINDS[kind];
+    // Ideas carry no evidence level, so that filter only applies to entries.
+    evidenceSelect.disabled = kind === 'idea';
+    if (kind === 'idea') evidenceSelect.value = '';
+    // Areas offered are the ones this kind uses; a choice that no longer
+    // applies goes back to All.
+    const areaSelect = document.getElementById('f-area');
+    const areas = [...new Set(logged.filter((r) => kind === 'all' || r.kind === kind).map((r) => r.area).filter(Boolean))].sort();
+    if (areaSelect.dataset.kind !== kind) {
+      const keep = areas.includes(areaSelect.value) ? areaSelect.value : '';
+      areaSelect.replaceChildren(el('option', { value: '', text: 'All' }));
+      fillSelect('f-area', areas);
+      areaSelect.value = keep;
+      areaSelect.dataset.kind = kind;
+    }
+    search.placeholder = label.search;
+    document.getElementById('f-text-label').textContent = label.search;
     const [text, area, stage, evidence] = ids.map((id) => document.getElementById(id).value.trim().toLowerCase());
-    const shown = entries.filter((r) =>
-      (!area || r.area === area) && (!stage || r.stage === stage) && (!evidence || r.evidence === evidence) &&
-      (!text || [r.title, r.claim, r.method, r.results].join(' ').toLowerCase().includes(text)));
-    count.textContent = `${shown.length} of ${plural(entries.length, 'entry', 'entries')}`;
+    const pool = logged.filter((r) => kind === 'all' || r.kind === kind);
+    const shown = pool.filter((r) =>
+      (!area || r.area === area) && (!stage || r.stage === stage) &&
+      (!evidence || kind === 'idea' || r.evidence === evidence) &&
+      (!text || [r.title, r.claim, r.method, r.results, r.idea, r.why, r.signal, r.current_thinking].join(' ').toLowerCase().includes(text)));
+    count.textContent = `${shown.length} of ${plural(pool.length, label.one, label.many)}`;
     list.replaceChildren(...(shown.length
-      ? stagger(shown.map(entryItem))
-      : [el('li', { class: 'empty', text: entries.length ? 'No entries match these filters.' : 'No entries yet. Log the first finding from the top of the page.' })]));
+      ? stagger(shown.map((r) => (r.kind === 'idea' ? ideaItem(r, kind === 'all') : entryItem(r, kind === 'all'))))
+      : [el('li', { class: 'empty', text: pool.length ? `No ${label.many} match these filters.` : label.none })]));
   }
   for (const id of ids) document.getElementById(id).addEventListener('input', apply);
+  document.getElementById('f-kind').addEventListener('change', apply);
   apply();
 }
 
@@ -705,6 +785,7 @@ function renderStages(records) {
 // ---- Load -----------------------------------------------------------------
 
 async function load() {
+  wireTheme();
   wireTabs();
   document.getElementById('new-entry').href = `${REPO_URL}/issues/new?template=entry.yml`;
   document.getElementById('new-idea').href = `${REPO_URL}/issues/new?template=proposed-idea.yml`;
