@@ -3,9 +3,11 @@ name: Dashboard
 # Builds the dashboard from the issues and publishes it to GitHub Pages.
 # It only reads issues; it never runs Claude and needs no secrets.
 
+# Votes are reactions, and reactions trigger no workflow, so the hourly
+# schedule is what keeps vote counts fresh.
 on:
   schedule:
-    - cron: "23 5 * * *"
+    - cron: "23 * * * *"
   push:
     branches: [main]
   issues:

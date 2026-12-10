@@ -23,6 +23,7 @@ function el(tag, attrs = {}, ...children) {
 
 const words = (s) => (s ?? '').replace(/-/g, ' ');
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '');
+const when = (iso) => (iso ? new Date(iso).toLocaleString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '');
 // Date-only values (weeks, dates run) are calendar days, so show them in UTC.
 const calendarDay = (ymd) => (ymd ? new Date(`${ymd}T00:00:00Z`).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }) : '');
 
@@ -174,7 +175,7 @@ function renderProposals(records, stats) {
   const filtered = stats.vote_filter === 'collaborators';
   const note = document.getElementById('vote-note');
   note.textContent = filtered
-    ? 'Open ideas, ranked by 👍 from people with access to this repository. Vote on GitHub; the dashboard updates when the issue changes.'
+    ? 'Open ideas, ranked by 👍 from people with access to this repository. Vote on GitHub; counts refresh every hour.'
     : 'The vote filter could not run on the last build, so these counts include every 👍, from anyone.';
   note.className = filtered ? 'note' : 'note warn';
 
@@ -265,7 +266,7 @@ async function load() {
       fetch('data/suggestions.json').then((r) => (r.ok ? r.json() : [])),
     ]);
     const records = jsonl.split('\n').filter(Boolean).map((l) => JSON.parse(l));
-    meta.textContent = `Updated ${day(stats.generated_at)} · last rollup ${stats.last_rollup ? day(stats.last_rollup) : 'not yet run'}`;
+    meta.textContent = `Updated ${when(stats.generated_at)} · last rollup ${stats.last_rollup ? day(stats.last_rollup) : 'not yet run'}`;
     renderOverview(stats);
     renderLog(records);
     renderProposals(records, stats);
