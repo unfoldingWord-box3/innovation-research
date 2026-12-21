@@ -1,18 +1,14 @@
 # Rollup
 
-*Covers everything up to 2026-12-09T22:54:32Z. This week's window: all time (first run) to 2026-12-09T22:54:32Z.*
+*Covers everything up to 2026-12-21T11:29:22Z. This week's window: 2026-12-09T22:54:32Z to 2026-12-21T11:29:22Z.*
 
 ## This week
 
-This is the first rollup. The log holds 1 entry and 1 proposed idea, from 1 contributor.
-
-- **New entry #1:** pre-seeding AI drafting with declarative Translation Question (TQ) answers and Translation Words (TWL) key terms improved drafts of held-out Titus 3:1–8 in a ciphered Malayalam stand-in. Evidence: `observed`, confidence medium.
-- **New idea #2:** an AI-first translation workflow that asks the translator for the input that most improves the next draft. It builds on #1.
-- **Stage move:** #1 moved from `stage:experimenting` to `stage:needs-research`, because its results come from one `observed` run with no rerun yet (#1, #2).
-- **Idea refined:** #2 now has a "Current thinking" section.
-- **Inbox:** #3 holds 3 suggestions for the week of 2026-12-07.
+Nothing new came in: no new entries, ideas or comments from people in this window, so no labels, stage moves or research were made.
 
 ## What we know
+
+The log holds 1 entry and 1 proposed idea, from 1 contributor.
 
 **ai-translation**
 
@@ -26,7 +22,7 @@ This is the first rollup. The log holds 1 entry and 1 proposed idea, from 1 cont
 - TQ answers that kept question wording leaked question particles into drafted Scripture (Titus 3:5). #1 concludes that TQ answers must be declarative.
 - Door43 `ml_irv` Titus (v5) had the labels of verses 6 and 7 swapped, which distorted scoring until it was corrected.
 
-No finding is `confirmed` yet: the log has 0 verified items.
+No finding is `confirmed` yet: the log has 0 verified items. #1 is at `stage:needs-research`.
 
 ## Trends
 
@@ -47,7 +43,7 @@ Ranked by 👍 from collaborators (vote filter: `collaborators`).
 
 No idea had any votes, so none was researched this week.
 
-This week's inbox is #3, with 3 suggestions: a book-by-book map of TQ key-term coverage, a check for question wording in TQ answers, and a scan of Door43 USFM for swapped verse labels. None has reached the 2 votes needed to promote it. No suggestions were promoted.
+The open inbox is still #3 (week of 2026-12-07), with 3 suggestions. "Map where Translation Questions leave key terms uncovered, book by book" has 1 vote of the 2 needed to promote it; the other two have 0. No suggestions were promoted, and no new inbox was opened because nothing new came in.
 
 ## Waiting for triage
 
