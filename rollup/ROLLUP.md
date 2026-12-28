@@ -1,6 +1,6 @@
 # Rollup
 
-*Covers everything up to 2026-12-21T11:29:22Z. This week's window: 2026-12-09T22:54:32Z to 2026-12-21T11:29:22Z.*
+*Covers everything up to 2026-12-28T11:29:16Z. This week's window: 2026-12-21T11:29:22Z to 2026-12-28T11:29:16Z.*
 
 ## This week
 
